@@ -59,7 +59,7 @@ header.solid .btn{background:var(--ink);color:var(--cream)}
 /* первый экран */
 .hero{position:relative;height:100svh;min-height:620px;color:var(--cream);overflow:hidden;background:var(--ink)}
 .hero .media{position:absolute;inset:0}
-.hero .media img,.hero .media video{width:100%;height:100%;object-fit:cover;transform:scale(1.12);animation:kb 14s ease-out forwards}
+.hero .media picture{display:block;width:100%;height:100%}.hero .media img,.hero .media video{width:100%;height:100%;object-fit:cover;transform:scale(1.12);animation:kb 14s ease-out forwards}
 @keyframes kb{to{transform:scale(1)}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,16,18,.55) 0%,rgba(15,16,18,.05) 35%,rgba(15,16,18,.25) 60%,rgba(15,16,18,.9) 100%)}
 .grain{position:absolute;inset:-50%;z-index:1;opacity:.08;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
@@ -129,6 +129,7 @@ header.solid .btn{background:var(--ink);color:var(--cream)}
 .team{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px)}
 .barber .ph{position:relative;aspect-ratio:4/5;background:var(--ink-2);color:var(--cream);overflow:hidden;display:grid;place-items:center}
 .barber .ph .roman{font-family:var(--serif);font-size:clamp(140px,20vw,300px);line-height:1;opacity:.12}
+.barber .ph .bp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.barber .ph:hover .bp{transform:scale(1.04)}
 .barber .ph .soon{position:absolute;left:20px;bottom:30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
 .barber .ph .bk{position:absolute;right:20px;bottom:16px}
 .barber .info{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0 0}
@@ -346,8 +347,8 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 </div>
 
 <section class="hero">
-  <!-- ЗАГЛУШКА: после субботней съёмки заменить на <video autoplay muted loop playsinline poster="img/hero.jpg" src="video/hero.mp4"></video> -->
-  <div class="media"><img src="img/hero.jpg" alt="Барбер за работой в Hobbes"></div>
+  <!-- ВИДЕО: когда пришлют, заменить на <video autoplay muted loop playsinline poster="img/shoot/hero.jpg" src="video/hero.mp4"></video> -->
+  <div class="media"><picture><source media="(max-width:700px)" srcset="img/shoot/hero-m.jpg"><img src="img/shoot/hero.jpg" alt="Барбер Hobbes стрижёт клиента"></picture></div>
   <div class="grain"></div>
   <div class="pole" aria-hidden="true"><span class="cap"></span><span class="glass"></span><span class="cap b"></span></div>
   <div class="tag cap"><span class="live" id="live"><i></i><span id="liveT">Открыто до 21:00</span></span></div>
@@ -366,7 +367,7 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 
 <section class="manifest">
   <div class="cap rv">О нас</div>
-  <h2 id="mf">Мы не торопимся. <span class="inl"><img src="img/fade.jpg" alt=""></span> Стрижка занимает столько, сколько нужно, чтобы вы <em>вышли из кресла</em> другим человеком <span class="inl"><img src="img/beard.jpg" alt=""></span> — и вернулись к своему мастеру.</h2>
+  <h2 id="mf">Мы не торопимся. <span class="inl"><img src="img/shoot/m1.jpg" alt=""></span> Стрижка занимает столько, сколько нужно, чтобы вы <em>вышли из кресла</em> другим человеком <span class="inl"><img src="img/shoot/m2.jpg" alt=""></span> — и вернулись к своему мастеру.</h2>
   <div class="facts rv">
     <div><b>4,7</b><span>средняя оценка на Яндекс Картах</span></div>
     <div><b>2</b><span>мастера — запись к любому</span></div>
@@ -378,13 +379,13 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 <section class="ritual" id="ritual">
   <div class="pin">
     <div class="rh"><h2>Ритуал<br><em>Hobbes</em></h2><p>Не просто стрижка за 20 минут. Пять шагов, после которых хочется вернуться.</p></div>
-    <!-- ЗАГЛУШКА: фото шагов заменить на кадры субботней съёмки -->
+    <!-- Фото со съёмки (img/shoot) -->
     <div class="track" id="track">
-      <article class="rc"><div class="im"><img src="img/interior.jpg" alt="" loading="lazy"><span class="no">01</span></div><h3>Встреча</h3><p>Чай или кофе, удобное кресло. Мастер спросит, как вы обычно носите волосы и что хочется поменять.</p></article>
-      <article class="rc"><div class="im"><img src="img/style.jpg" alt="" loading="lazy"><span class="no">02</span></div><h3>Мытьё головы</h3><p>Профессиональная косметика и массаж — снимаем усталость дня.</p></article>
-      <article class="rc"><div class="im"><img src="img/fade.jpg" alt="" loading="lazy"><span class="no">03</span></div><h3>Стрижка</h3><p>Машинка и ножницы, точные переходы. Форма под тип волос и лицо, а не «как у всех».</p></article>
-      <article class="rc"><div class="im"><img src="img/tools.jpg" alt="" loading="lazy"><span class="no">04</span></div><h3>Горячее полотенце</h3><p>Распаривает кожу перед бритьём опасной бритвой. Тот самый момент, ради которого приходят.</p></article>
-      <article class="rc"><div class="im"><img src="img/beard.jpg" alt="" loading="lazy"><span class="no">05</span></div><h3>Укладка и совет</h3><p>Покажем, как уложить дома за две минуты, и подскажем, когда прийти снова.</p></article>
+      <article class="rc"><div class="im"><img src="img/shoot/r1.jpg" alt="Клиент в кресле Hobbes" loading="lazy"><span class="no">01</span></div><h3>Встреча</h3><p>Чай или кофе, удобное кресло. Мастер спросит, как вы обычно носите волосы и что хочется поменять.</p></article>
+      <article class="rc"><div class="im"><img src="img/shoot/r2.jpg" alt="Клиент у мойки" loading="lazy"><span class="no">02</span></div><h3>Мытьё головы</h3><p>Профессиональная косметика и массаж — снимаем усталость дня.</p></article>
+      <article class="rc"><div class="im"><img src="img/shoot/r3.jpg" alt="Стрижка ножницами" loading="lazy"><span class="no">03</span></div><h3>Стрижка</h3><p>Машинка и ножницы, точные переходы. Форма под тип волос и лицо, а не «как у всех».</p></article>
+      <article class="rc"><div class="im"><img src="img/shoot/r4.jpg" alt="Контур машинкой" loading="lazy"><span class="no">04</span></div><h3>Контур и детали</h3><p>Чёткие линии у висков и на шее. Именно детали делают стрижку аккуратной.</p></article>
+      <article class="rc"><div class="im"><img src="img/shoot/r5.jpg" alt="Готовая укладка" loading="lazy"><span class="no">05</span></div><h3>Укладка и совет</h3><p>Покажем, как уложить дома за две минуты, и подскажем, когда прийти снова.</p></article>
     </div>
     <div class="bar"><i id="rbar"></i></div>
   </div>
@@ -398,7 +399,7 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
   <!-- ЗАГЛУШКА: цены из демо, заменить на список от владельца (массив SERVICES внизу) -->
   <div id="svc"></div>
 </section>
-<div class="peek" id="peek"><img id="peekImg" src="img/fade.jpg" alt=""></div>
+<div class="peek" id="peek"><img id="peekImg" src="img/shoot/g2.jpg" alt=""></div>
 
 <section class="sec" id="team">
   <div class="head rv">
@@ -406,15 +407,15 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
     <p>Двое мастеров. Выберите своего — или любого свободного.</p>
   </div>
   <!-- ЗАГЛУШКА: имена, фото и описание барберов придут от владельца.
-       Имя: в <h3>, в data-pick и в массиве BARBERS. Фото: заменить .roman на <img src="img/barber1.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"> -->
+       Имя: в <h3>, в data-pick и в массиве BARBERS. Фото: img/shoot/barber1.jpg и barber2.jpg (со съёмки) -->
   <div class="team">
     <article class="barber rv">
-      <div class="ph" data-cursor="Записаться"><span class="roman">I</span><span class="soon">Фото скоро</span><a class="btn light bk" href="#book" data-pick="Барбер №1">Записаться</a></div>
+      <div class="ph" data-cursor="Записаться"><img class="bp" src="img/shoot/barber1.jpg" alt="Барбер №1" loading="lazy"><a class="btn light bk" href="#book" data-pick="Барбер №1">Записаться</a></div>
       <div class="info"><h3>Барбер №1</h3><span class="role">Мастер<br>имя скоро</span></div>
       <div class="tags"><span>Фейд</span><span>Классика</span><span>Борода</span></div>
     </article>
     <article class="barber rv">
-      <div class="ph" data-cursor="Записаться"><span class="roman">II</span><span class="soon">Фото скоро</span><a class="btn light bk" href="#book" data-pick="Барбер №2">Записаться</a></div>
+      <div class="ph" data-cursor="Записаться"><img class="bp" src="img/shoot/barber2.jpg" alt="Барбер №2" loading="lazy"><a class="btn light bk" href="#book" data-pick="Барбер №2">Записаться</a></div>
       <div class="info"><h3>Барбер №2</h3><span class="role">Мастер<br>имя скоро</span></div>
       <div class="tags"><span>Ножницы</span><span>Бритьё</span><span>Детские</span></div>
     </article>
@@ -423,12 +424,12 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 
 <section class="sec" id="work" style="padding-top:0">
   <div class="head rv"><h2>Работы</h2><p>Фото и видео из зала. Новые — каждую неделю в наших каналах.</p></div>
-  <!-- ЗАГЛУШКА: стоковые фото, заменить на субботнюю съёмку (фото + короткие видео) -->
+  <!-- Фото со съёмки. ВИДЕО: плитка .vid ждёт ролик -->
   <div class="gal">
-    <figure class="g1 rv" data-cursor="Смотреть"><img src="img/interior.jpg" alt="Зал барбершопа" loading="lazy"></figure>
-    <figure class="g2 rv" data-cursor="Смотреть"><img src="img/fade.jpg" alt="Фейд" loading="lazy"></figure>
-    <figure class="g3 rv" data-cursor="Смотреть"><img src="img/beard.jpg" alt="Борода" loading="lazy"></figure>
-    <figure class="g4 rv" data-cursor="Смотреть"><img src="img/style.jpg" alt="Укладка" loading="lazy"></figure>
+    <figure class="g1 rv" data-cursor="Смотреть"><img src="img/shoot/g1.jpg" alt="Клиент в кресле у окна" loading="lazy"></figure>
+    <figure class="g2 rv" data-cursor="Смотреть"><img src="img/shoot/g2.jpg" alt="Короткая стрижка, блонд" loading="lazy"></figure>
+    <figure class="g3 rv" data-cursor="Смотреть"><img src="img/shoot/g3.jpg" alt="Работа ножницами" loading="lazy"></figure>
+    <figure class="g4 rv" data-cursor="Смотреть"><img src="img/shoot/g4.jpg" alt="Укладка" loading="lazy"></figure>
     <figure class="g5 vid rv"><div><b>Видео из зала</b><span>скоро</span></div></figure>
   </div>
 </section>
@@ -464,7 +465,7 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
       <a class="btn line" href="https://max.ru/join/-lhxAPswdmX-S12hH5pp9v_tDxktcx5pHrmkbgzQlhc" target="_blank" rel="noopener">Max ↗</a>
     </div>
   </div>
-  <div class="im"><img src="img/beard2.jpg" alt="" loading="lazy"></div>
+  <div class="im"><img src="img/shoot/chan.jpg" alt="Барбер Hobbes за работой" loading="lazy"></div>
 </section>
 
 <section class="sec">
@@ -514,13 +515,13 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 <script>
 // ---- Данные (заменить на реальные от владельца) ----
 const SERVICES=[
-  {n:'Мужская стрижка',p:1000,d:'60 мин',note:'Консультация, мытьё, укладка',img:'fade'},
-  {n:'Стрижка + борода',p:1500,d:'90 мин',note:'Самое популярное',img:'beard',hit:1},
-  {n:'Борода',p:500,d:'30 мин',note:'Форма, контур, уход',img:'beard2'},
-  {n:'Моделирование бороды',p:1000,d:'45 мин',note:'Новая форма с нуля',img:'beard'},
-  {n:'Бритьё головы',p:1000,d:'45 мин',note:'Опасной бритвой, горячее полотенце',img:'tools'},
-  {n:'Детская стрижка',p:700,d:'40 мин',note:'До 12 лет',img:'style'},
-  {n:'Бритьё лица',p:500,d:'30 мин',note:'Опасной бритвой',img:'tools'}
+  {n:'Мужская стрижка',p:1000,d:'60 мин',note:'Консультация, мытьё, укладка',img:'shoot/g2'},
+  {n:'Стрижка + борода',p:1500,d:'90 мин',note:'Самое популярное',img:'shoot/r5',hit:1},
+  {n:'Борода',p:500,d:'30 мин',note:'Форма, контур, уход',img:'shoot/s1'},
+  {n:'Моделирование бороды',p:1000,d:'45 мин',note:'Новая форма с нуля',img:'shoot/r4'},
+  {n:'Бритьё головы',p:1000,d:'45 мин',note:'Опасной бритвой, горячее полотенце',img:'shoot/r4'},
+  {n:'Детская стрижка',p:700,d:'40 мин',note:'До 12 лет',img:'shoot/g4'},
+  {n:'Бритьё лица',p:500,d:'30 мин',note:'Опасной бритвой',img:'shoot/r4'}
 ];
 const BARBERS=['Барбер №1','Барбер №2','Любой свободный'];
 const OPEN=10, CLOSE=21;     // часы работы
