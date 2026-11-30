@@ -149,6 +149,15 @@ header.solid .btn{background:var(--ink);color:var(--cream)}
 .gal .vid b{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.4vw,34px);display:block}
 .gal .vid span{font-size:12px;opacity:.6;letter-spacing:.12em;text-transform:uppercase}
 
+/* зал */
+.hall{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(110px,13vw,190px);gap:10px}
+.hall figure{overflow:hidden;position:relative;background:var(--ink-2)}
+.hall img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.hall figure:hover img{transform:scale(1.05)}
+.hall figcaption{position:absolute;left:14px;bottom:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(15,16,18,.55);padding:6px 10px;border-radius:99px;backdrop-filter:blur(4px)}
+.z1{grid-column:1/8;grid-row:span 3}.z2{grid-column:8/13;grid-row:span 3}
+.z3{grid-column:1/4;grid-row:span 2}.z4{grid-column:4/10;grid-row:span 2}.z5{grid-column:10/13;grid-row:span 2}
+
 /* запись */
 .book{background:var(--ink);color:var(--cream)}
 .bk-grid{display:grid;grid-template-columns:1fr 380px;gap:clamp(24px,5vw,80px);align-items:start}
@@ -319,6 +328,8 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
   .team{grid-template-columns:1fr}
   .gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
   .g1,.g2,.g3,.g4,.g5{grid-column:auto;grid-row:span 1}.g1{grid-column:1/3;grid-row:span 2}.g5{grid-column:1/3}
+  .hall{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .z1,.z2,.z3,.z4,.z5{grid-column:auto;grid-row:span 2}.z1,.z4{grid-column:1/3;grid-row:span 2}
   .bk-grid{grid-template-columns:1fr}
   .sum{position:static}
   .fields{grid-template-columns:1fr}
@@ -347,14 +358,14 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 <div class="cur" id="cur"><span id="curT"></span></div>
 
 <header id="top">
-  <nav><a href="#services">Услуги</a><a href="#team">Барберы</a><a href="#work">Работы</a><a href="#contacts">Контакты</a></nav>
+  <nav><a href="#services">Услуги</a><a href="#hall">Зал</a><a href="#team">Барберы</a><a href="#work">Работы</a><a href="#contacts">Контакты</a></nav>
   <a class="logo" href="#">Hobbes</a>
   <div class="r"><a class="btn" href="#book">Записаться</a><button class="burger" id="burger" aria-label="Меню"></button></div>
 </header>
 
 <div class="sheet" id="sheet">
   <button class="x" id="close">Закрыть ✕</button>
-  <a href="#services">Услуги</a><a href="#team">Барберы</a><a href="#work">Работы</a><a href="#book">Запись</a><a href="#contacts">Контакты</a>
+  <a href="#services">Услуги</a><a href="#hall">Зал</a><a href="#team">Барберы</a><a href="#work">Работы</a><a href="#book">Запись</a><a href="#contacts">Контакты</a>
 </div>
 
 <section class="hero">
@@ -411,6 +422,20 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
   <div id="svc"></div>
 </section>
 <div class="peek" id="peek"><img id="peekImg" src="img/shoot/g2.jpg" alt=""></div>
+
+<section class="sec" id="hall">
+  <div class="head rv">
+    <h2>Наш <em>зал</em></h2>
+    <p>Три кресла, мойка, диван для ожидания. Так выглядит Hobbes изнутри.</p>
+  </div>
+  <div class="hall">
+    <figure class="z1 rv" data-cursor="Смотреть"><img src="img/shoot/z1.jpg" alt="Зал барбершопа Hobbes: три кресла и диван" loading="lazy"><figcaption>Зал</figcaption></figure>
+    <figure class="z2 rv" data-cursor="Смотреть"><img src="img/shoot/z2.jpg" alt="Кресла у окна с логотипом Hobbes" loading="lazy"><figcaption>У окна</figcaption></figure>
+    <figure class="z3 rv" data-cursor="Смотреть"><img src="img/shoot/z3.jpg" alt="Мойка для головы" loading="lazy"><figcaption>Мойка</figcaption></figure>
+    <figure class="z4 rv" data-cursor="Смотреть"><img src="img/shoot/z4.jpg" alt="Рабочие места барберов с зеркалами" loading="lazy"><figcaption>Рабочие места</figcaption></figure>
+    <figure class="z5 rv" data-cursor="Смотреть"><img src="img/shoot/z5.jpg" alt="Полка с косметикой для волос и бороды" loading="lazy"><figcaption>Детали</figcaption></figure>
+  </div>
+</section>
 
 <section class="sec" id="team">
   <div class="head rv">
@@ -498,7 +523,7 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 </section>
 
 <footer>
-  <div class="links"><a href="#services">Услуги</a><a href="#team">Барберы</a><a href="#book">Запись</a><a href="https://t.me/+hg0NUlRGmfA1YTcy" target="_blank" rel="noopener">Telegram</a><a href="https://max.ru/join/-lhxAPswdmX-S12hH5pp9v_tDxktcx5pHrmkbgzQlhc" target="_blank" rel="noopener">Max</a><a href="https://www.instagram.com/hobbes_moscow/" target="_blank" rel="noopener">Instagram*</a></div>
+  <div class="links"><a href="#services">Услуги</a><a href="#hall">Зал</a><a href="#team">Барберы</a><a href="#book">Запись</a><a href="https://t.me/+hg0NUlRGmfA1YTcy" target="_blank" rel="noopener">Telegram</a><a href="https://max.ru/join/-lhxAPswdmX-S12hH5pp9v_tDxktcx5pHrmkbgzQlhc" target="_blank" rel="noopener">Max</a><a href="https://www.instagram.com/hobbes_moscow/" target="_blank" rel="noopener">Instagram*</a></div>
   <div class="big">Hobbes</div>
   <div class="bot"><span>© Hobbes · барбершоп в Некрасовке</span><span>Сайт — студия <a href="https://блинк.site">BLINK</a></span></div>
 </footer>
