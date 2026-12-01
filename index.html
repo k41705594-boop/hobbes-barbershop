@@ -568,7 +568,7 @@ const SERVICES=[ // из DIKIDI владельца, 01.12. Время стриж
 const BARBERS=['Муса','Изак','Любой свободный'];
 const WORK={'Муса':[1,2,3,4,5,0],'Изак':[6,0]}; // дни недели, 0 = вс
 const OPEN=10, CLOSE=21;     // часы работы
-const BOOKING_URL='';        // ссылка на DIKIDI/YCLIENTS, когда появится
+const BOOKING_URL='https://dikidi.net/2219206'; // онлайн-запись DIKIDI (пусто = демо-режим с талоном)
 const REVIEWS=[
   ['«Отличный мастер Муса! Папе 89 лет, он постриг его очень красиво. Вежливо и с уважением».','Марина'],
   ['«Здесь очень чисто и приятно. Работают настоящие профессионалы. Рекомендую!»','Клиент'],
@@ -632,18 +632,22 @@ function render(){
   const s=SERVICES[sel.s1];
   $('o1').textContent=s?s.n:'—';$('o2').textContent=sel.s2||'—';
   const dl=sel.days!=null?$('days').querySelector(`[data-v="${sel.days}"]`).textContent:'';
-  $('o3').textContent=dl?(dl+(sel.times?', '+sel.times:'')):'—';
+  $('o3').textContent=BOOKING_URL?'в DIKIDI':dl?(dl+(sel.times?', '+sel.times:'')):'—';
   $('ot').textContent=(s?s.p:0).toLocaleString('ru')+' ₽';
   $('st2').classList.toggle('off',!s);$('st3').classList.toggle('off',!(s&&sel.s2));$('st4').classList.toggle('off',!(s&&sel.s2&&sel.times));
+  if(BOOKING_URL){$('go').disabled=!(s&&sel.s2);return}
   $('go').disabled=!(s&&sel.s2&&sel.times&&$('nm').value.trim()&&$('tel').value.replace(/\D/g,'').length>=10);
 }
 $('go').onclick=()=>{
-  if(BOOKING_URL){location.href=BOOKING_URL;return}
+  if(BOOKING_URL){window.open(BOOKING_URL,'_blank','noopener');return}
   const s=SERVICES[sel.s1];
   $('tNo').textContent='№ '+String(Math.floor(1000+Math.random()*9000));
   $('t1').textContent=s.n;$('t2').textContent=sel.s2;$('t3').textContent=$('o3').textContent;$('t4').textContent=s.p.toLocaleString('ru')+' ₽';
   $('ov').classList.add('open');$('tClose').focus();
 };
+if(BOOKING_URL){['st3','st4'].forEach(id=>$(id).style.display='none');$('go').innerHTML='Выбрать время <span class="ar">→</span>';$('o3').textContent='в DIKIDI';
+  document.querySelector('#book .head p').textContent='Выберите услугу и мастера. Свободное время покажем в DIKIDI, там же подтвердите запись.';
+  document.querySelector('#book .alt').textContent='Откроется страница записи DIKIDI. Оплата в салоне после стрижки.'}
 $('tClose').onclick=()=>$('ov').classList.remove('open');
 $('ov').addEventListener('click',e=>{if(e.target===$('ov'))$('ov').classList.remove('open')});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('ov').classList.remove('open')});
