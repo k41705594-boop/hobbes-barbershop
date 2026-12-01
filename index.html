@@ -440,20 +440,19 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 <section class="sec" id="team">
   <div class="head rv">
     <h2>Барберы</h2>
-    <p>Двое мастеров. Выберите своего — или любого свободного.</p>
+    <p>Муса — в будни и в воскресенье, Изак — по выходным. Выберите своего или любого свободного.</p>
   </div>
-  <!-- ЗАГЛУШКА: имена, фото и описание барберов придут от владельца.
-       Имя: в <h3>, в data-pick и в массиве BARBERS. Фото: img/shoot/barber1.jpg и barber2.jpg (со съёмки) -->
+  <!-- Муса (футболка Chicago): пн–пт и вс. Изак (бежевый свитер): сб и вс. Дни в массиве WORK -->
   <div class="team">
     <article class="barber rv">
-      <div class="ph" data-cursor="Записаться"><img class="bp" src="img/shoot/barber1.jpg" alt="Барбер №1" loading="lazy"><a class="btn light bk" href="#book" data-pick="Барбер №1">Записаться</a></div>
-      <div class="info"><h3>Барбер №1</h3><span class="role">Мастер<br>имя скоро</span></div>
-      <div class="tags"><span>Фейд</span><span>Классика</span><span>Борода</span></div>
+      <div class="ph" data-cursor="Записаться"><img class="bp" src="img/shoot/barber2.jpg" alt="Барбер Муса" loading="lazy"><a class="btn light bk" href="#book" data-pick="Муса">Записаться</a></div>
+      <div class="info"><h3>Муса</h3><span class="role">Барбер<br>пн–пт и вс</span></div>
+      <div class="tags"><span>Фейд</span><span>Классика</span><span>Борода</span><span>Бритьё</span></div>
     </article>
     <article class="barber rv">
-      <div class="ph" data-cursor="Записаться"><img class="bp" src="img/shoot/barber2.jpg" alt="Барбер №2" loading="lazy"><a class="btn light bk" href="#book" data-pick="Барбер №2">Записаться</a></div>
-      <div class="info"><h3>Барбер №2</h3><span class="role">Мастер<br>имя скоро</span></div>
-      <div class="tags"><span>Ножницы</span><span>Бритьё</span><span>Детские</span></div>
+      <div class="ph" data-cursor="Записаться"><img class="bp" src="img/shoot/barber1.jpg" alt="Барбер Изак" loading="lazy"><a class="btn light bk" href="#book" data-pick="Изак">Записаться</a></div>
+      <div class="info"><h3>Изак</h3><span class="role">Барбер<br>сб и вс</span></div>
+      <div class="tags"><span>Афроволосы</span><span>Фейд</span><span>Taper</span><span>Борода</span></div>
     </article>
   </div>
 </section>
@@ -548,17 +547,17 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 
 <script>
 // ---- Данные (заменить на реальные от владельца) ----
-const SERVICES=[ // из DIKIDI владельца, 01.12. Длительность в DIKIDI везде 1 час (уточнить)
-  {n:'Мужская стрижка + борода',p:1500,d:'60 мин',note:'Самое популярное',img:'shoot/r5',hit:1},
-  {n:'Классическая мужская стрижка',p:1000,d:'60 мин',note:'Ножницы и машинка',img:'shoot/g2'},
-  {n:'Современная мужская стрижка',p:1000,d:'60 мин',note:'Под ваш тип волос',img:'shoot/g4'},
-  {n:'Мужская стрижка Fade',p:1000,d:'60 мин',note:'Плавный переход',img:'shoot/g2'},
-  {n:'Мужская стрижка Taper',p:1000,d:'60 мин',note:'Аккуратный переход у висков и шеи',img:'shoot/g4'},
-  {n:'Мужская стрижка ножницами',p:1000,d:'60 мин',note:'Только ножницы',img:'shoot/g2'},
-  {n:'Стрижка для афроволос',p:1000,d:'60 мин',note:'',img:'shoot/g4'},
-  {n:'Детская стрижка до 12 лет',p:700,d:'60 мин',note:'',img:'shoot/g4'},
-  {n:'Стрижка бороды',p:500,d:'60 мин',note:'',img:'shoot/s1'},
-  {n:'Оформление бороды и контуров',p:500,d:'60 мин',note:'Форма и чёткий контур',img:'shoot/s1'},
+const SERVICES=[ // из DIKIDI владельца, 01.12. Время стрижки и бороды — со слов владельца; бритьё, окрашивание — уточнить
+  {n:'Мужская стрижка + борода',p:1500,d:'до 60 мин',note:'Самое популярное',img:'shoot/r5',hit:1},
+  {n:'Классическая мужская стрижка',p:1000,d:'25–45 мин',note:'Ножницы и машинка',img:'shoot/g2'},
+  {n:'Современная мужская стрижка',p:1000,d:'25–45 мин',note:'Под ваш тип волос',img:'shoot/g4'},
+  {n:'Мужская стрижка Fade',p:1000,d:'25–45 мин',note:'Плавный переход',img:'shoot/g2'},
+  {n:'Мужская стрижка Taper',p:1000,d:'25–45 мин',note:'Аккуратный переход у висков и шеи',img:'shoot/g4'},
+  {n:'Мужская стрижка ножницами',p:1000,d:'25–45 мин',note:'Только ножницы',img:'shoot/g2'},
+  {n:'Стрижка для афроволос',p:1000,d:'25–45 мин',note:'',img:'shoot/g4'},
+  {n:'Детская стрижка до 12 лет',p:700,d:'25–45 мин',note:'',img:'shoot/g4'},
+  {n:'Стрижка бороды',p:500,d:'15–20 мин',note:'',img:'shoot/s1'},
+  {n:'Оформление бороды и контуров',p:500,d:'15–20 мин',note:'Форма и чёткий контур',img:'shoot/s1'},
   {n:'Моделирование бороды',p:1000,d:'60 мин',note:'Новая форма с нуля',img:'shoot/r4'},
   {n:'Бритьё лица',p:500,d:'60 мин',note:'Опасной бритвой',img:'shoot/r4'},
   {n:'Бритьё головы',p:1000,d:'60 мин',note:'Опасной бритвой',img:'shoot/r4'},
@@ -566,7 +565,8 @@ const SERVICES=[ // из DIKIDI владельца, 01.12. Длительнос�
   {n:'Классическое окрашивание волос',p:2000,d:'60 мин',note:'',img:'shoot/g2'},
   {n:'Специальное окрашивание волос',p:3000,d:'60 мин',note:'',img:'shoot/g2'}
 ];
-const BARBERS=['Барбер №1','Барбер №2','Любой свободный'];
+const BARBERS=['Муса','Изак','Любой свободный'];
+const WORK={'Муса':[1,2,3,4,5,0],'Изак':[6,0]}; // дни недели, 0 = вс
 const OPEN=10, CLOSE=21;     // часы работы
 const BOOKING_URL='';        // ссылка на DIKIDI/YCLIENTS, когда появится
 const REVIEWS=[
@@ -619,11 +619,12 @@ const mk=(box,v,label)=>{const b=document.createElement('button');b.type='button
 SERVICES.forEach((s,i)=>mk('s1',String(i),`${s.n}<small>${s.p} ₽</small>`));
 BARBERS.forEach(b=>mk('s2',b,b));
 const wd=['вс','пн','вт','ср','чт','пт','сб'];
-for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);const l=(i===0?'Сегодня':i===1?'Завтра':wd[d.getDay()])+', '+d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0');mk('days',String(i),l)}
+for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);const l=(i===0?'Сегодня':i===1?'Завтра':wd[d.getDay()])+', '+d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0');mk('days',String(i),l).dataset.wd=d.getDay()}
+function days(){const w=WORK[sel.s2];$('days').querySelectorAll('.chip').forEach(c=>{c.disabled=!!w&&!w.includes(+c.dataset.wd);if(c.disabled&&sel.days===c.dataset.v){delete sel.days;c.setAttribute('aria-pressed','false');$('times').innerHTML='';delete sel.times}})}
 function times(){const box=$('times');box.innerHTML='';delete sel.times;const now=new Date();
   for(let h=OPEN;h<CLOSE;h++)for(const m of[0,30]){const t=String(h).padStart(2,'0')+':'+(m?'30':'00');const b=mk('times',t,t);
     if(sel.days==='0'&&(h*60+m)<(now.getHours()*60+now.getMinutes()+60))b.disabled=true}}
-function pick(box,v){sel[box]=v;$(box).querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===v));if(box==='days')times();render()}
+function pick(box,v){sel[box]=v;$(box).querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===v));if(box==='days')times();if(box==='s2')days();render()}
 document.querySelectorAll('.chips').forEach(bx=>bx.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||c.disabled)return;pick(bx.id,c.dataset.v)}));
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>pick('s2',a.dataset.pick)));
 ['nm','tel'].forEach(id=>$(id).addEventListener('input',render));
