@@ -418,7 +418,7 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
     <h2>Услуги<br><em>и цены</em></h2>
     <p>Нажмите на услугу — она сразу выберется в форме записи.</p>
   </div>
-  <!-- ЗАГЛУШКА: цены из демо, заменить на список от владельца (массив SERVICES внизу) -->
+  <!-- Цены из DIKIDI владельца (массив SERVICES внизу) -->
   <div id="svc"></div>
 </section>
 <div class="peek" id="peek"><img id="peekImg" src="img/shoot/g2.jpg" alt=""></div>
@@ -548,14 +548,23 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 
 <script>
 // ---- Данные (заменить на реальные от владельца) ----
-const SERVICES=[
-  {n:'Мужская стрижка',p:1000,d:'60 мин',note:'Консультация, мытьё, укладка',img:'shoot/g2'},
-  {n:'Стрижка + борода',p:1500,d:'90 мин',note:'Самое популярное',img:'shoot/r5',hit:1},
-  {n:'Борода',p:500,d:'30 мин',note:'Форма, контур, уход',img:'shoot/s1'},
-  {n:'Моделирование бороды',p:1000,d:'45 мин',note:'Новая форма с нуля',img:'shoot/r4'},
-  {n:'Бритьё головы',p:1000,d:'45 мин',note:'Опасной бритвой, горячее полотенце',img:'shoot/r4'},
-  {n:'Детская стрижка',p:700,d:'40 мин',note:'До 12 лет',img:'shoot/g4'},
-  {n:'Бритьё лица',p:500,d:'30 мин',note:'Опасной бритвой',img:'shoot/r4'}
+const SERVICES=[ // из DIKIDI владельца, 01.12. Длительность в DIKIDI везде 1 час (уточнить)
+  {n:'Мужская стрижка + борода',p:1500,d:'60 мин',note:'Самое популярное',img:'shoot/r5',hit:1},
+  {n:'Классическая мужская стрижка',p:1000,d:'60 мин',note:'Ножницы и машинка',img:'shoot/g2'},
+  {n:'Современная мужская стрижка',p:1000,d:'60 мин',note:'Под ваш тип волос',img:'shoot/g4'},
+  {n:'Мужская стрижка Fade',p:1000,d:'60 мин',note:'Плавный переход',img:'shoot/g2'},
+  {n:'Мужская стрижка Taper',p:1000,d:'60 мин',note:'Аккуратный переход у висков и шеи',img:'shoot/g4'},
+  {n:'Мужская стрижка ножницами',p:1000,d:'60 мин',note:'Только ножницы',img:'shoot/g2'},
+  {n:'Стрижка для афроволос',p:1000,d:'60 мин',note:'',img:'shoot/g4'},
+  {n:'Детская стрижка до 12 лет',p:700,d:'60 мин',note:'',img:'shoot/g4'},
+  {n:'Стрижка бороды',p:500,d:'60 мин',note:'',img:'shoot/s1'},
+  {n:'Оформление бороды и контуров',p:500,d:'60 мин',note:'Форма и чёткий контур',img:'shoot/s1'},
+  {n:'Моделирование бороды',p:1000,d:'60 мин',note:'Новая форма с нуля',img:'shoot/r4'},
+  {n:'Бритьё лица',p:500,d:'60 мин',note:'Опасной бритвой',img:'shoot/r4'},
+  {n:'Бритьё головы',p:1000,d:'60 мин',note:'Опасной бритвой',img:'shoot/r4'},
+  {n:'Окрашивание бороды',p:1000,d:'60 мин',note:'',img:'shoot/s1'},
+  {n:'Классическое окрашивание волос',p:2000,d:'60 мин',note:'',img:'shoot/g2'},
+  {n:'Специальное окрашивание волос',p:3000,d:'60 мин',note:'',img:'shoot/g2'}
 ];
 const BARBERS=['Барбер №1','Барбер №2','Любой свободный'];
 const OPEN=10, CLOSE=21;     // часы работы
@@ -595,7 +604,7 @@ addEventListener('scroll',lit,{passive:true});lit();
 // услуги
 const svc=$('svc');
 SERVICES.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='row'+(s.hit?' hit':'');b.dataset.i=i;
-  b.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${s.n}${s.hit?'<b>хит</b>':''}<small>${s.d} · ${s.note}</small></span><span class="p">${s.p.toLocaleString('ru')} ₽</span><span class="go">Выбрать</span>`;
+  b.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${s.n}${s.hit?'<b>хит</b>':''}<small>${s.d}${s.note?' · '+s.note:''}</small></span><span class="p">${s.p.toLocaleString('ru')} ₽</span><span class="go">Выбрать</span>`;
   b.onclick=()=>{pick('s1',String(i));$('book').scrollIntoView({behavior:calm?'auto':'smooth'})};svc.append(b)});
 if(fine){const peek=$('peek'),pimg=$('peekImg');
   svc.addEventListener('mousemove',e=>{const r=e.target.closest('.row');if(!r)return;const src='img/'+SERVICES[r.dataset.i].img+'.jpg';if(!pimg.src.endsWith(src))pimg.src=src;peek.style.left=e.clientX+'px';peek.style.top=e.clientY+'px';peek.classList.add('on')});
