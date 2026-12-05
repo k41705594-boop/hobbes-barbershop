@@ -158,6 +158,30 @@ header.solid .btn{background:var(--ink);color:var(--cream)}
 .z1{grid-column:1/8;grid-row:span 3}.z2{grid-column:8/13;grid-row:span 3}
 .z3{grid-column:1/4;grid-row:span 2}.z4{grid-column:4/10;grid-row:span 2}.z5{grid-column:10/13;grid-row:span 2}
 
+/* видео */
+.hero .media .hv{display:none}
+@media (max-width:700px){.hero .media.has-v picture{display:none}.hero .media.has-v .hv{display:block}}
+.reels{background:var(--ink);color:var(--cream);padding:clamp(64px,9vw,120px) 0}
+.reels .head{padding:0 var(--pad)}
+.reels .head p{color:rgba(235,229,217,.6)}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px var(--pad) 18px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.reel{position:relative;flex:0 0 clamp(210px,21vw,290px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#1b1c1f;scroll-snap-align:start;cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.reel:hover{transform:translateY(-6px)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,16,18,0) 55%,rgba(15,16,18,.85));pointer-events:none}
+.reel .cap2{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;font-family:var(--serif);font-size:24px;line-height:1.1}
+.reel .cap2 small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-top:6px}
+.reel .pl{position:absolute;top:14px;right:14px;z-index:1;width:34px;height:34px;border-radius:50%;background:rgba(15,16,18,.55);backdrop-filter:blur(4px);display:grid;place-items:center;font-size:12px}
+.reel .bar{position:absolute;top:0;left:0;height:3px;width:0;z-index:2;background:linear-gradient(90deg,var(--red),#fff,var(--blue-p))}
+.vov{position:fixed;inset:0;z-index:90;background:rgba(10,10,12,.94);display:none;place-items:center}
+.vov.open{display:grid}
+.vov video{max-height:92svh;max-width:94vw;aspect-ratio:9/16;border-radius:16px;background:#000}
+.vov button{position:absolute;top:18px;right:20px;color:var(--cream);font-size:15px;background:none;border:0;cursor:pointer}
+.gal .vid{cursor:pointer;background-size:cover;background-position:center;position:relative}
+.gal .vid:before{content:"";position:absolute;inset:0;background:rgba(30,58,82,.55)}
+.gal .vid>div{position:relative}
+
 /* запись */
 .book{background:var(--ink);color:var(--cream)}
 .bk-grid{display:grid;grid-template-columns:1fr 380px;gap:clamp(24px,5vw,80px);align-items:start}
@@ -358,7 +382,7 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 <div class="cur" id="cur"><span id="curT"></span></div>
 
 <header id="top">
-  <nav><a href="#services">Услуги</a><a href="#hall">Зал</a><a href="#team">Барберы</a><a href="#work">Работы</a><a href="#contacts">Контакты</a></nav>
+  <nav><a href="#services">Услуги</a><a href="#hall">Зал</a><a href="#team">Барберы</a><a href="#work">Работы</a><a href="#reels">Видео</a><a href="#contacts">Контакты</a></nav>
   <a class="logo" href="#">Hobbes</a>
   <div class="r"><a class="btn" href="#book">Записаться</a><button class="burger" id="burger" aria-label="Меню"></button></div>
 </header>
@@ -369,8 +393,7 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 </div>
 
 <section class="hero">
-  <!-- ВИДЕО: когда пришлют, заменить на <video autoplay muted loop playsinline poster="img/shoot/hero.jpg" src="video/hero.mp4"></video> -->
-  <div class="media"><picture><source media="(max-width:700px)" srcset="img/shoot/hero-m.jpg"><img src="img/shoot/hero.jpg" alt="Барбер Hobbes стрижёт клиента"></picture></div>
+    <div class="media" id="hmedia"><video class="hv" muted loop playsinline preload="none" poster="img/shoot/hero-m.jpg" aria-hidden="true"></video><picture><source media="(max-width:700px)" srcset="img/shoot/hero-m.jpg"><img src="img/shoot/hero.jpg" alt="Барбер Hobbes стрижёт клиента"></picture></div>
   <div class="grain"></div>
   <div class="pole" aria-hidden="true"><span class="cap"></span><span class="glass"></span><span class="cap b"></span></div>
   <div class="tag cap"><span class="live" id="live"><i></i><span id="liveT">Открыто до 21:00</span></span></div>
@@ -459,15 +482,27 @@ footer .links{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 
 <section class="sec" id="work" style="padding-top:0">
   <div class="head rv"><h2>Работы</h2><p>Фото и видео из зала. Новые — каждую неделю в наших каналах.</p></div>
-  <!-- Фото со съёмки. ВИДЕО: плитка .vid ждёт ролик -->
-  <div class="gal">
+    <div class="gal">
     <figure class="g1 rv" data-cursor="Смотреть"><img src="img/shoot/g1.jpg" alt="Клиент в кресле у окна" loading="lazy"></figure>
     <figure class="g2 rv" data-cursor="Смотреть"><img src="img/shoot/g2.jpg" alt="Короткая стрижка, блонд" loading="lazy"></figure>
     <figure class="g3 rv" data-cursor="Смотреть"><img src="img/shoot/g3.jpg" alt="Работа ножницами" loading="lazy"></figure>
     <figure class="g4 rv" data-cursor="Смотреть"><img src="img/shoot/g4.jpg" alt="Укладка" loading="lazy"></figure>
-    <figure class="g5 vid rv"><div><b>Видео из зала</b><span>скоро</span></div></figure>
+    <figure class="g5 vid rv" data-cursor="Смотреть" style="background-image:url(video/r4.jpg)" onclick="location.hash='reels'"><div><b>▶ Видео из зала</b><span>6 роликов</span></div></figure>
   </div>
 </section>
+
+<section class="reels" id="reels">
+  <div class="head rv"><h2>Видео <em>из зала</em></h2><p>Листайте в сторону. Нажмите на ролик, чтобы смотреть со звуком.</p></div>
+  <div class="strip" id="strip">
+    <div class="reel" data-src="video/r1.mp4" data-cursor="Смотреть"><video muted loop playsinline preload="none" poster="video/r1.jpg"></video><span class="bar"></span><span class="pl">🔊</span><div class="cap2">Изак<small>фейд и контур</small></div></div>
+    <div class="reel" data-src="video/r2.mp4" data-cursor="Смотреть"><video muted loop playsinline preload="none" poster="video/r2.jpg"></video><span class="bar"></span><span class="pl">🔊</span><div class="cap2">Блонд<small>текстура и машинка</small></div></div>
+    <div class="reel" data-src="video/r3.mp4" data-cursor="Смотреть"><video muted loop playsinline preload="none" poster="video/r3.jpg"></video><span class="bar"></span><span class="pl">🔊</span><div class="cap2">Укладка<small>ножницы и фен</small></div></div>
+    <div class="reel" data-src="video/r4.mp4" data-cursor="Смотреть"><video muted loop playsinline preload="none" poster="video/r4.jpg"></video><span class="bar"></span><span class="pl">🔊</span><div class="cap2">Зал Hobbes<small>Некрасовка</small></div></div>
+    <div class="reel" data-src="video/r5.mp4" data-cursor="Смотреть"><video muted loop playsinline preload="none" poster="video/r5.jpg"></video><span class="bar"></span><span class="pl">🔊</span><div class="cap2">Муса<small>кудри</small></div></div>
+    <div class="reel" data-src="video/r6.mp4" data-cursor="Смотреть"><video muted loop playsinline preload="none" poster="video/r6.jpg"></video><span class="bar"></span><span class="pl">🔊</span><div class="cap2">Муса<small>классика</small></div></div>
+  </div>
+</section>
+<div class="vov" id="vov"><button id="vclose">Закрыть ✕</button><video id="vbig" controls playsinline></video></div>
 
 <section class="sec book" id="book">
   <div class="head rv"><h2>Запись<br><em>онлайн</em></h2><p>Четыре шага, меньше минуты. Мастер подтвердит запись.</p></div>
@@ -651,6 +686,21 @@ if(BOOKING_URL){['st3','st4'].forEach(id=>$(id).style.display='none');$('go').in
 $('tClose').onclick=()=>$('ov').classList.remove('open');
 $('ov').addEventListener('click',e=>{if(e.target===$('ov'))$('ov').classList.remove('open')});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('ov').classList.remove('open')});
+
+// ---- видео ----
+(function(){
+  const hm=$('hmedia'),hv=hm.querySelector('.hv');
+  if(!calm&&matchMedia('(max-width:700px)').matches){hv.src='video/hero.mp4';hv.play().then(()=>hm.classList.add('has-v')).catch(()=>{})}
+  const reels=[...document.querySelectorAll('.reel')];
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');
+    if(e.isIntersecting){if(!v.src)v.src=e.target.dataset.src;if(!calm)v.play().catch(()=>{})}else v.pause()}),{threshold:.6});
+  reels.forEach(r=>{io2.observe(r);const v=r.querySelector('video'),b=r.querySelector('.bar');
+    v.addEventListener('timeupdate',()=>{if(v.duration)b.style.width=(v.currentTime/v.duration*100)+'%'});
+    r.addEventListener('click',()=>{const big=$('vbig');big.src=r.dataset.src;big.muted=false;$('vov').classList.add('open');big.play().catch(()=>{})})});
+  const close=()=>{const big=$('vbig');big.pause();big.removeAttribute('src');big.load();$('vov').classList.remove('open')};
+  $('vclose').onclick=close;$('vov').addEventListener('click',e=>{if(e.target===$('vov'))close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&$('vov').classList.contains('open'))close()});
+})();
 
 // ---- эффекты ----
 // заставка: счётчик и «бритва» по имени
